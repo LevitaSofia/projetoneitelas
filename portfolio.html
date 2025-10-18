@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Portfólio de Redes de Proteção - Antes e Depois | NEI Telas</title>
+    <meta name="description"
+        content="Veja nosso portfólio com mais de 200 instalações em Ribeirão Preto. Fotos antes e depois de redes de proteção em residências e condomínios.">
+    <meta name="keywords"
+        content="portfólio redes proteção, antes depois instalação, obras Ribeirão Preto, galeria fotos redes">
+    <meta name="author" content="NEI Telas">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neitelas.com.br/portfolio.html">
+    <meta property="og:title" content="Portfólio de Redes de Proteção - Antes e Depois | NEI Telas">
+    <meta property="og:description"
+        content="Confira nosso portfólio com mais de 200 instalações realizadas em Ribeirão Preto e região.">
+    <meta property="og:image" content="https://neitelas.com.br/img/portfolio-og.jpg">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema JSON-LD -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Portfólio NEI Telas",
+    "description": "Galeria de instalações de redes de proteção realizadas pela NEI Telas",
+    "url": "https://neitelas.com.br/portfolio.html",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://neitelas.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Portfólio",
+          "item": "https://neitelas.com.br/portfolio.html"
+        }
+      ]
+    }
+  }
+  </script>
+
+    <!-- CSS específico para filtros de galeria -->
+    <style>
+        .portfolio-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-item.hidden {
+            display: none;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-location {
+            color: var(--dark-600);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .portfolio-tag {
+            background: var(--light-100);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav container" role="navigation" aria-label="Navegação principal">
+            <a href="/" class="logo" aria-label="NEI Telas - Página inicial">
+                <img src="img/logo/nei-telas-logo.png" alt="NEI Telas - Redes de Proteção" class="logo-img">
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Abrir menu de navegação">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="/" class="nav-link" role="menuitem">Início</a></li>
+                <li role="none"><a href="/servicos.html" class="nav-link" role="menuitem">Serviços</a></li>
+                <li role="none"><a href="/portfolio.html" class="nav-link active" role="menuitem">Portfólio</a></li>
+                <li role="none"><a href="/depoimentos.html" class="nav-link" role="menuitem">Depoimentos</a></li>
+                <li role="none"><a href="/sobre.html" class="nav-link" role="menuitem">Sobre</a></li>
+                <li role="none"><a href="/faq.html" class="nav-link" role="menuitem">Dúvidas</a></li>
+                <li role="none"><a href="/contato.html" class="nav-link" role="menuitem">Contato</a></li>
+                <li role="none">
+                    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+                        class="btn btn-primary" role="menuitem" target="_blank" rel="noopener noreferrer">Orçamento</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 60vh; padding-top: calc(70px + 3rem);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Nosso Portfólio</h1>
+                    <p class="hero-subtitle">
+                        Mais de 200 instalações realizadas em Ribeirão Preto e região.
+                        Veja a qualidade do nosso trabalho através das fotos antes e depois.
+                    </p>
+                    <div class="hero-badges">
+                        <span class="badge">📷 +200 obras</span>
+                        <span class="badge">🏠 Residências</span>
+                        <span class="badge">🏢 Condomínios</span>
+                        <span class="badge">✅ 100% satisfação</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="grid grid-4" style="text-align: center;">
+                    <div class="card">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📏</div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">500+</h3>
+                        <p style="margin: 0;">Metros quadrados instalados</p>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏠</div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">200+</h3>
+                        <p style="margin: 0;">Residências atendidas</p>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏢</div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">50+</h3>
+                        <p style="margin: 0;">Condomínios parceiros</p>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">⭐</div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">100%</h3>
+                        <p style="margin: 0;">Clientes satisfeitos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Portfolio -->
+        <section class="section" id="galeria">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Galeria de Instalações</h2>
+                    <p class="section-subtitle">
+                        Filtre por tipo de ambiente e veja a qualidade das nossas instalações
+                    </p>
+                </div>
+
+                <!-- Filtros -->
+                <div class="portfolio-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="janelas">Janelas</button>
+                    <button class="filter-btn" data-filter="sacadas">Sacadas</button>
+                    <button class="filter-btn" data-filter="escadas">Escadas</button>
+                    <button class="filter-btn" data-filter="piscinas">Piscinas</button>
+                    <button class="filter-btn" data-filter="esportivas">Esportivas</button>
+                </div>
+
+                <!-- Grid do Portfolio -->
+                <div class="portfolio-grid" id="portfolio-grid">
+
+                    <!-- Item 1 - Janela Quarto -->
+                    <div class="portfolio-item" data-category="janelas">
+                        <img src="/img/portfolio/janela-quarto-1.jpg"
+                            alt="Rede de proteção instalada em janela de quarto infantil" class="portfolio-image"
+                            loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Proteção em Quarto Infantil</h3>
+                            <p class="portfolio-location">📍 Jardim Paulista - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Janela</span>
+                                <span class="portfolio-tag">Quarto</span>
+                                <span class="portfolio-tag">Infantil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 - Sacada Apartamento -->
+                    <div class="portfolio-item" data-category="sacadas">
+                        <img src="/img/portfolio/sacada-apt-1.jpg"
+                            alt="Rede de proteção instalada em sacada de apartamento" class="portfolio-image"
+                            loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Proteção de Sacada Completa</h3>
+                            <p class="portfolio-location">📍 Ribeirânia - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Sacada</span>
+                                <span class="portfolio-tag">Apartamento</span>
+                                <span class="portfolio-tag">Vista livre</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 - Escada Interna -->
+                    <div class="portfolio-item" data-category="escadas">
+                        <img src="/img/portfolio/escada-interna-1.jpg"
+                            alt="Rede de proteção instalada em escada interna" class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Escada de Sobrado</h3>
+                            <p class="portfolio-location">📍 Vila do Golf - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Escada</span>
+                                <span class="portfolio-tag">Interna</span>
+                                <span class="portfolio-tag">Sobrado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 - Piscina -->
+                    <div class="portfolio-item" data-category="piscinas">
+                        <img src="/img/portfolio/piscina-1.jpg" alt="Rede de proteção instalada em piscina residencial"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Proteção de Piscina</h3>
+                            <p class="portfolio-location">📍 Jardim Canadá - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Piscina</span>
+                                <span class="portfolio-tag">Residencial</span>
+                                <span class="portfolio-tag">Segurança aquática</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 - Quadra -->
+                    <div class="portfolio-item" data-category="esportivas">
+                        <img src="/img/portfolio/quadra-1.jpg" alt="Rede de proteção instalada em quadra esportiva"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Quadra Poliesportiva</h3>
+                            <p class="portfolio-location">📍 Condomínio Alto da Boa Vista</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Quadra</span>
+                                <span class="portfolio-tag">Condomínio</span>
+                                <span class="portfolio-tag">Poliesportiva</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 - Janela Sala -->
+                    <div class="portfolio-item" data-category="janelas">
+                        <img src="/img/portfolio/janela-sala-1.jpg" alt="Rede de proteção instalada em janela de sala"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Janela de Sala</h3>
+                            <p class="portfolio-location">📍 Centro - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Janela</span>
+                                <span class="portfolio-tag">Sala</span>
+                                <span class="portfolio-tag">Discreto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 - Varanda -->
+                    <div class="portfolio-item" data-category="sacadas">
+                        <img src="/img/portfolio/varanda-1.jpg" alt="Rede de proteção instalada em varanda"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Varanda Gourmet</h3>
+                            <p class="portfolio-location">📍 Jardim Botânico - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Varanda</span>
+                                <span class="portfolio-tag">Gourmet</span>
+                                <span class="portfolio-tag">Elegante</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 8 - Mezanino -->
+                    <div class="portfolio-item" data-category="escadas">
+                        <img src="/img/portfolio/mezanino-1.jpg" alt="Rede de proteção instalada em mezanino"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Mezanino Residencial</h3>
+                            <p class="portfolio-location">📍 Jardim Palma Travassos - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Mezanino</span>
+                                <span class="portfolio-tag">Loft</span>
+                                <span class="portfolio-tag">Moderno</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 9 - Piscina Condomínio -->
+                    <div class="portfolio-item" data-category="piscinas">
+                        <img src="/img/portfolio/piscina-condominio-1.jpg"
+                            alt="Rede de proteção instalada em piscina de condomínio" class="portfolio-image"
+                            loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Piscina de Condomínio</h3>
+                            <p class="portfolio-location">📍 Residencial Greenville - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Piscina</span>
+                                <span class="portfolio-tag">Condomínio</span>
+                                <span class="portfolio-tag">Área comum</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 10 - Janela Cozinha -->
+                    <div class="portfolio-item" data-category="janelas">
+                        <img src="/img/portfolio/janela-cozinha-1.jpg"
+                            alt="Rede de proteção instalada em janela de cozinha" class="portfolio-image"
+                            loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Janela da Cozinha</h3>
+                            <p class="portfolio-location">📍 Vila Tibério - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Janela</span>
+                                <span class="portfolio-tag">Cozinha</span>
+                                <span class="portfolio-tag">Prático</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 11 - Quadra Tênis -->
+                    <div class="portfolio-item" data-category="esportivas">
+                        <img src="/img/portfolio/tenis-1.jpg" alt="Rede de proteção instalada em quadra de tênis"
+                            class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Quadra de Tênis</h3>
+                            <p class="portfolio-location">📍 Country Club - Ribeirão Preto</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Tênis</span>
+                                <span class="portfolio-tag">Club</span>
+                                <span class="portfolio-tag">Profissional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 12 - Sacada Dupla -->
+                    <div class="portfolio-item" data-category="sacadas">
+                        <img src="/img/portfolio/sacada-dupla-1.jpg"
+                            alt="Redes de proteção instaladas em sacadas duplas" class="portfolio-image" loading="lazy">
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">Sacadas Duplas</h3>
+                            <p class="portfolio-location">📍 Edifício Premium - Centro</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Sacada</span>
+                                <span class="portfolio-tag">Dupla</span>
+                                <span class="portfolio-tag">Prédio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Botão Carregar Mais -->
+                <div class="text-center mt-4">
+                    <p style="margin-bottom: 2rem; color: var(--dark-600);">
+                        Essas são apenas algumas das nossas instalações. Temos muito mais para mostrar!
+                    </p>
+                    <a href="https://wa.me/5516981541704?text=Gostaria%20de%20ver%20mais%20fotos%20do%20portf%C3%B3lio%20da%20NEI%20Telas"
+                        class="btn btn-outline btn-lg" target="_blank" rel="noopener noreferrer">
+                        📱 Ver mais no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Antes e Depois -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Antes & Depois</h2>
+                    <p class="section-subtitle">
+                        Veja a transformação que nossas redes proporcionam em segurança e tranquilidade
+                    </p>
+                </div>
+
+                <div class="grid grid-2" style="gap: 3rem;">
+                    <!-- Antes/Depois 1 -->
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div
+                            style="background: var(--primary-color); color: var(--white); padding: 1rem; text-align: center;">
+                            <h3 style="margin: 0;">ANTES</h3>
+                        </div>
+                        <img src="/img/antes-depois/antes-1.jpg" alt="Sacada sem proteção - situação de risco"
+                            style="width: 100%; height: 250px; object-fit: cover;" loading="lazy">
+                        <div style="padding: 1rem;">
+                            <p style="margin: 0; color: var(--dark-600);">
+                                Sacada sem proteção representando risco para crianças e pets
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div
+                            style="background: var(--accent-color); color: var(--dark-900); padding: 1rem; text-align: center;">
+                            <h3 style="margin: 0;">DEPOIS</h3>
+                        </div>
+                        <img src="/img/antes-depois/depois-1.jpg" alt="Sacada com rede de proteção instalada"
+                            style="width: 100%; height: 250px; object-fit: cover;" loading="lazy">
+                        <div style="padding: 1rem;">
+                            <p style="margin: 0; color: var(--dark-600);">
+                                Proteção total mantendo a estética e funcionalidade do ambiente
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Antes/Depois 2 -->
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div
+                            style="background: var(--primary-color); color: var(--white); padding: 1rem; text-align: center;">
+                            <h3 style="margin: 0;">ANTES</h3>
+                        </div>
+                        <img src="/img/antes-depois/antes-2.jpg" alt="Escada sem proteção lateral"
+                            style="width: 100%; height: 250px; object-fit: cover;" loading="lazy">
+                        <div style="padding: 1rem;">
+                            <p style="margin: 0; color: var(--dark-600);">
+                                Escada interna sem proteção lateral adequada
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div
+                            style="background: var(--accent-color); color: var(--dark-900); padding: 1rem; text-align: center;">
+                            <h3 style="margin: 0;">DEPOIS</h3>
+                        </div>
+                        <img src="/img/antes-depois/depois-2.jpg" alt="Escada com rede de proteção lateral instalada"
+                            style="width: 100%; height: 250px; object-fit: cover;" loading="lazy">
+                        <div style="padding: 1rem;">
+                            <p style="margin: 0; color: var(--dark-600);">
+                                Segurança total com instalação discreta e elegante
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos de Clientes -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">O que dizem sobre nosso trabalho</h2>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⭐⭐⭐⭐⭐</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">
+                            "Trabalho impecável! A rede ficou praticamente invisível e agora tenho total tranquilidade
+                            com meu filho brincando perto da janela."
+                        </p>
+                        <strong>Carla - Jardim Paulista</strong>
+                    </div>
+
+                    <div class="card text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⭐⭐⭐⭐⭐</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">
+                            "Excelente atendimento desde o orçamento até a instalação. Material de primeira qualidade e
+                            preço justo."
+                        </p>
+                        <strong>Roberto - Ribeirânia</strong>
+                    </div>
+
+                    <div class="card text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⭐⭐⭐⭐⭐</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">
+                            "Como síndico, sempre indico a NEI Telas. Pontualidade, organização e resultado perfeito
+                            sempre!"
+                        </p>
+                        <strong>João - Alto da Boa Vista</strong>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/depoimentos.html" class="btn btn-outline">
+                        👥 Ver todos os depoimentos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section" style="background: var(--primary-color); color: var(--white);">
+            <div class="container text-center">
+                <h2 style="margin-bottom: 1rem;">Gostou do nosso trabalho?</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.125rem; opacity: 0.9;">
+                    Faça parte do nosso portfólio! Solicite seu orçamento e tenha a mesma qualidade em sua casa.
+                </p>
+
+                <div
+                    style="display: flex; flex-direction: column; gap: 1rem; align-items: center; max-width: 400px; margin: 0 auto;">
+                    <a href="https://wa.me/5516981541704?text=Vi%20o%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento!"
+                        class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+                        📱 Quero fazer parte do portfólio
+                    </a>
+
+                    <a href="/orcamento.html" class="btn btn-outline btn-lg"
+                        style="border-color: white; color: white; width: 100%;">
+                        📋 Solicitar orçamento detalhado
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEI Telas</h4>
+                    <p style="opacity: 0.8; margin-bottom: 1rem;">
+                        Redes de proteção certificadas com garantia.
+                        Instalação técnica e atendimento especializado em Ribeirão Preto e região.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/servicos.html">Serviços</a></li>
+                        <li><a href="/depoimentos.html">Depoimentos</a></li>
+                        <li><a href="/sobre.html">Sobre Nós</a></li>
+                        <li><a href="/faq.html">Dúvidas</a></li>
+                        <li><a href="/contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>📱 <a href="https://wa.me/5516981541704" target="_blank" rel="noopener">(16) 98154-1704</a>
+                        </li>
+                        <li>📞 <a href="tel:+5516981155382">(16) 8115-5382</a></li>
+                        <li>✉️ <a href="mailto:neitelas2021@gmail.com">neitelas2021@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/neitelasrp/" target="_blank" rel="noopener">📷
+                                Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 NEI Telas. CNPJ: 57.801.786/0001-63 - Lucas Henrique Turaca (ME). Todos os direitos
+                    reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">💬</a>
+
+    <script src="script.js"></script>
+
+    <!-- JavaScript específico para filtros da galeria -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const filter = this.getAttribute('data-filter');
+
+                    // Remove active class de todos os botões
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Adiciona active ao botão clicado
+                    this.classList.add('active');
+
+                    // Filtra os items
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.classList.remove('hidden');
+                            item.style.animation = 'fadeIn 0.5s ease-in-out';
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

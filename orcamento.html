@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Solicitar Orçamento de Redes de Proteção | NEI Telas</title>
+    <meta name="description"
+        content="Solicite seu orçamento gratuito de redes de proteção. Formulário rápido e fácil. Resposta em até 1 hora via WhatsApp. Atendimento em Ribeirão Preto e região.">
+    <meta name="keywords"
+        content="orçamento redes proteção, preço instalação, solicitar orçamento, formulário orçamento">
+    <meta name="author" content="NEI Telas">
+    <meta name="robots" content="index, follow">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- CSS específico para orçamento -->
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .step.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .step.completed {
+            background: #10b981;
+            color: var(--white);
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 20px;
+            height: 2px;
+            background: #e5e7eb;
+            margin-left: 10px;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step.completed::after {
+            background: #10b981;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 3rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            min-width: 120px;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary-color);
+            background: var(--light-100);
+        }
+
+        .checkbox-item.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .whatsapp-preview {
+            background: #25d366;
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+        }
+
+        .whatsapp-preview h4 {
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .preview-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav container" role="navigation" aria-label="Navegação principal">
+            <a href="/" class="logo" aria-label="NEI Telas - Página inicial">
+                <img src="img/logo/nei-telas-logo.png" alt="NEI Telas - Redes de Proteção" class="logo-img">
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Abrir menu de navegação">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="/" class="nav-link" role="menuitem">Início</a></li>
+                <li role="none"><a href="/servicos.html" class="nav-link" role="menuitem">Serviços</a></li>
+                <li role="none"><a href="/portfolio.html" class="nav-link" role="menuitem">Portfólio</a></li>
+                <li role="none"><a href="/depoimentos.html" class="nav-link" role="menuitem">Depoimentos</a></li>
+                <li role="none"><a href="/sobre.html" class="nav-link" role="menuitem">Sobre</a></li>
+                <li role="none"><a href="/faq.html" class="nav-link" role="menuitem">Dúvidas</a></li>
+                <li role="none"><a href="/contato.html" class="nav-link" role="menuitem">Contato</a></li>
+                <li role="none">
+                    <a href="/orcamento.html" class="btn btn-primary" role="menuitem">Orçamento</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 50vh; padding-top: calc(70px + 2rem);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Solicitar Orçamento</h1>
+                    <p class="hero-subtitle">
+                        Formulário rápido para receber seu orçamento personalizado
+                    </p>
+                    <div class="hero-badges">
+                        <span class="badge">🆓 Totalmente gratuito</span>
+                        <span class="badge">⚡ Resposta em 1 hora</span>
+                        <span class="badge">📱 Direto no WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Orçamento -->
+        <section class="section">
+            <div class="container">
+
+                <div class="form-container">
+                    <!-- Indicador de Passos -->
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1">1</div>
+                        <div class="step" data-step="2">2</div>
+                        <div class="step" data-step="3">3</div>
+                        <div class="step" data-step="4">4</div>
+                    </div>
+
+                    <form id="budgetForm">
+
+                        <!-- Passo 1: Dados Pessoais -->
+                        <div class="form-step active" data-step="1">
+                            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">
+                                👤 Seus Dados
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Nome completo <span
+                                            class="required">*</span></label>
+                                    <input type="text" id="name" name="name" class="form-input" required>
+                                    <div class="form-error" id="name-error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">WhatsApp <span
+                                            class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" class="form-input"
+                                        placeholder="(16) 99999-9999" required>
+                                    <div class="form-error" id="phone-error"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">E-mail</label>
+                                    <input type="email" id="email" name="email" class="form-input">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="city" class="form-label">Cidade <span class="required">*</span></label>
+                                    <input type="text" id="city" name="city" class="form-input" required>
+                                    <div class="form-error" id="city-error"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Tipo de Serviço -->
+                        <div class="form-step" data-step="2">
+                            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">
+                                🛡️ Tipo de Proteção
+                            </h3>
+
+                            <div class="form-group">
+                                <label class="form-label">Selecione os serviços desejados <span
+                                        class="required">*</span></label>
+                                <div class="checkbox-group" id="services">
+                                    <div class="checkbox-item" data-value="janelas">
+                                        <span>🪟 Janelas</span>
+                                    </div>
+                                    <div class="checkbox-item" data-value="sacadas">
+                                        <span>🏠 Sacadas</span>
+                                    </div>
+                                    <div class="checkbox-item" data-value="escadas">
+                                        <span>🔄 Escadas</span>
+                                    </div>
+                                    <div class="checkbox-item" data-value="piscina">
+                                        <span>🏊‍♂️ Piscina</span>
+                                    </div>
+                                    <div class="checkbox-item" data-value="quadra">
+                                        <span>⚽ Quadra</span>
+                                    </div>
+                                    <div class="checkbox-item" data-value="mosquiteiro">
+                                        <span>🦟 Tela Mosquiteiro</span>
+                                    </div>
+                                </div>
+                                <div class="form-error" id="services-error"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="property-type" class="form-label">Tipo de imóvel</label>
+                                <select id="property-type" name="property-type" class="form-input form-select">
+                                    <option value="">Selecione...</option>
+                                    <option value="apartamento">Apartamento</option>
+                                    <option value="casa">Casa</option>
+                                    <option value="comercial">Comercial</option>
+                                    <option value="condominio">Condomínio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Passo 3: Detalhes do Projeto -->
+                        <div class="form-step" data-step="3">
+                            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">
+                                📐 Detalhes do Projeto
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="area" class="form-label">Área aproximada (m²)</label>
+                                    <input type="number" id="area" name="area" class="form-input" placeholder="Ex: 15">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="urgency" class="form-label">Urgência</label>
+                                    <select id="urgency" name="urgency" class="form-input form-select">
+                                        <option value="">Selecione...</option>
+                                        <option value="imediato">Imediato (até 3 dias)</option>
+                                        <option value="normal">Normal (até 1 semana)</option>
+                                        <option value="flexivel">Flexível (quando possível)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description" class="form-label">Descrição do projeto</label>
+                                <textarea id="description" name="description" class="form-input form-textarea"
+                                    placeholder="Descreva sua necessidade: quantas janelas, tamanho aproximado, andar do apartamento, se tem pets, etc."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="visit" class="form-label">Prefere visita técnica?</label>
+                                <select id="visit" name="visit" class="form-input form-select">
+                                    <option value="">Selecione...</option>
+                                    <option value="sim">Sim, prefiro avaliação presencial</option>
+                                    <option value="nao">Não, quero orçamento por fotos</option>
+                                    <option value="tanto-faz">Tanto faz</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Passo 4: Confirmação -->
+                        <div class="form-step" data-step="4">
+                            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">
+                                ✅ Confirmação
+                            </h3>
+
+                            <div
+                                style="background: var(--light-100); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                                <h4 style="margin-bottom: 1rem; color: var(--secondary-color);">Resumo da sua
+                                    solicitação:</h4>
+                                <div id="summary"></div>
+                            </div>
+
+                            <div class="whatsapp-preview">
+                                <h4>📱 Preview da mensagem WhatsApp:</h4>
+                                <div class="preview-content" id="whatsapp-message"></div>
+                            </div>
+
+                            <div style="text-align: center; margin-top: 2rem;">
+                                <label
+                                    style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="checkbox" id="terms" required>
+                                    <span>Concordo em receber contato comercial via WhatsApp <span
+                                            class="required">*</span></span>
+                                </label>
+                                <div class="form-error" id="terms-error"></div>
+                            </div>
+                        </div>
+
+                        <!-- Navegação -->
+                        <div class="step-navigation">
+                            <button type="button" id="prevBtn" class="btn btn-outline" style="display: none;">
+                                ← Anterior
+                            </button>
+
+                            <button type="button" id="nextBtn" class="btn btn-primary">
+                                Próximo →
+                            </button>
+
+                            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg" style="display: none;">
+                                🚀 Enviar pelo WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Por que solicitar orçamento conosco?</h2>
+                </div>
+
+                <div class="grid grid-3">
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🆓</div>
+                        <h3 style="color: var(--primary-color);">Totalmente Gratuito</h3>
+                        <p>
+                            Orçamento sem compromisso, visita técnica gratuita e sem taxas ocultas
+                        </p>
+                    </div>
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                        <h3 style="color: var(--primary-color);">Resposta Rápida</h3>
+                        <p>
+                            Retornamos em até 1 hora durante horário comercial via WhatsApp
+                        </p>
+                    </div>
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                        <h3 style="color: var(--primary-color);">Orçamento Preciso</h3>
+                        <p>
+                            Valores reais baseados nas suas necessidades específicas
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEI Telas</h4>
+                    <p style="opacity: 0.8; margin-bottom: 1rem;">
+                        Redes de proteção certificadas com garantia.
+                        Instalação técnica e atendimento especializado em Ribeirão Preto e região.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>📱 <a href="https://wa.me/5516981541704" target="_blank" rel="noopener">(16) 98154-1704</a>
+                        </li>
+                        <li>📞 <a href="tel:+5516981155382">(16) 8115-5382</a></li>
+                        <li>✉️ <a href="mailto:neitelas2021@gmail.com">neitelas2021@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Horário</h4>
+                    <ul>
+                        <li>Segunda a Sexta: 8h às 18h</li>
+                        <li>Sábado: 9h às 13h</li>
+                        <li>WhatsApp: 24h para mensagens</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/servicos.html">Serviços</a></li>
+                        <li><a href="/portfolio.html">Portfólio</a></li>
+                        <li><a href="/depoimentos.html">Depoimentos</a></li>
+                        <li><a href="/sobre.html">Sobre Nós</a></li>
+                        <li><a href="/faq.html">Dúvidas</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 NEI Telas. CNPJ: 57.801.786/0001-63 - Lucas Henrique Turaca (ME). Todos os direitos
+                    reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">💬</a>
+
+    <script src="script.js"></script>
+
+    <!-- JavaScript específico para formulário -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let currentStep = 1;
+            const totalSteps = 4;
+            const formData = {};
+
+            // Elementos
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const form = document.getElementById('budgetForm');
+
+            // Máscara para telefone
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function (e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{2})(\d{4,5})(\d{4})/, '($1) $2-$3');
+                    e.target.value = value;
+                }
+            });
+
+            // Checkbox de serviços
+            const serviceCheckboxes = document.querySelectorAll('#services .checkbox-item');
+            serviceCheckboxes.forEach(item => {
+                item.addEventListener('click', function () {
+                    this.classList.toggle('selected');
+                    updateFormData();
+                });
+            });
+
+            // Navegação entre passos
+            prevBtn.addEventListener('click', () => changeStep(-1));
+            nextBtn.addEventListener('click', () => {
+                if (validateCurrentStep()) {
+                    changeStep(1);
+                }
+            });
+
+            // Envio do formulário
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (validateCurrentStep()) {
+                    sendWhatsApp();
+                }
+            });
+
+            function changeStep(direction) {
+                if (direction === 1 && currentStep < totalSteps) {
+                    currentStep++;
+                } else if (direction === -1 && currentStep > 1) {
+                    currentStep--;
+                }
+
+                updateStepDisplay();
+            }
+
+            function updateStepDisplay() {
+                // Ocultar todos os passos
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+
+                // Mostrar passo atual
+                document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+
+                // Atualizar indicadores
+                document.querySelectorAll('.step').forEach((step, index) => {
+                    const stepNum = index + 1;
+                    step.classList.remove('active', 'completed');
+
+                    if (stepNum === currentStep) {
+                        step.classList.add('active');
+                    } else if (stepNum < currentStep) {
+                        step.classList.add('completed');
+                    }
+                });
+
+                // Controlar botões
+                prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
+
+                if (currentStep === totalSteps) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'block';
+                    updateSummary();
+                    updateWhatsAppPreview();
+                } else {
+                    nextBtn.style.display = 'block';
+                    submitBtn.style.display = 'none';
+                }
+
+                updateFormData();
+            }
+
+            function validateCurrentStep() {
+                clearErrors();
+                let isValid = true;
+
+                if (currentStep === 1) {
+                    // Validar dados pessoais
+                    const name = document.getElementById('name').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const city = document.getElementById('city').value.trim();
+
+                    if (!name) {
+                        showError('name-error', 'Nome é obrigatório');
+                        isValid = false;
+                    }
+
+                    if (!phone || phone.length < 14) {
+                        showError('phone-error', 'WhatsApp válido é obrigatório');
+                        isValid = false;
+                    }
+
+                    if (!city) {
+                        showError('city-error', 'Cidade é obrigatória');
+                        isValid = false;
+                    }
+                } else if (currentStep === 2) {
+                    // Validar serviços
+                    const selectedServices = document.querySelectorAll('#services .checkbox-item.selected');
+                    if (selectedServices.length === 0) {
+                        showError('services-error', 'Selecione pelo menos um serviço');
+                        isValid = false;
+                    }
+                } else if (currentStep === 4) {
+                    // Validar termos
+                    const terms = document.getElementById('terms').checked;
+                    if (!terms) {
+                        showError('terms-error', 'É necessário aceitar receber contato comercial');
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
+
+            function clearErrors() {
+                document.querySelectorAll('.form-error').forEach(error => {
+                    error.textContent = '';
+                });
+            }
+
+            function showError(elementId, message) {
+                document.getElementById(elementId).textContent = message;
+            }
+
+            function updateFormData() {
+                // Coletar dados do formulário
+                const formElements = form.querySelectorAll('input, select, textarea');
+                formElements.forEach(element => {
+                    if (element.type === 'checkbox' && element.id !== 'terms') return;
+                    formData[element.name] = element.value;
+                });
+
+                // Coletar serviços selecionados
+                const selectedServices = Array.from(document.querySelectorAll('#services .checkbox-item.selected'))
+                    .map(item => item.dataset.value);
+                formData.services = selectedServices;
+            }
+
+            function updateSummary() {
+                const services = formData.services || [];
+                const serviceLabels = {
+                    'janelas': '🪟 Janelas',
+                    'sacadas': '🏠 Sacadas',
+                    'escadas': '🔄 Escadas',
+                    'piscina': '🏊‍♂️ Piscina',
+                    'quadra': '⚽ Quadra',
+                    'mosquiteiro': '🦟 Tela Mosquiteiro'
+                };
+
+                const summary = document.getElementById('summary');
+                summary.innerHTML = `
+          <p><strong>Nome:</strong> ${formData.name || 'Não informado'}</p>
+          <p><strong>WhatsApp:</strong> ${formData.phone || 'Não informado'}</p>
+          <p><strong>Cidade:</strong> ${formData.city || 'Não informado'}</p>
+          <p><strong>Serviços:</strong> ${services.map(s => serviceLabels[s]).join(', ') || 'Nenhum selecionado'}</p>
+          ${formData.area ? `<p><strong>Área:</strong> ${formData.area}m²</p>` : ''}
+          ${formData.urgency ? `<p><strong>Urgência:</strong> ${formData.urgency}</p>` : ''}
+        `;
+            }
+
+            function updateWhatsAppPreview() {
+                const services = formData.services || [];
+                const serviceLabels = {
+                    'janelas': 'Janelas',
+                    'sacadas': 'Sacadas',
+                    'escadas': 'Escadas',
+                    'piscina': 'Piscina',
+                    'quadra': 'Quadra',
+                    'mosquiteiro': 'Tela Mosquiteiro'
+                };
+
+                let message = `🛡️ *SOLICITAÇÃO DE ORÇAMENTO*\n\n`;
+                message += `👤 *Cliente:* ${formData.name}\n`;
+                message += `📱 *WhatsApp:* ${formData.phone}\n`;
+                message += `📍 *Cidade:* ${formData.city}\n\n`;
+
+                if (formData.email) {
+                    message += `✉️ *E-mail:* ${formData.email}\n`;
+                }
+
+                message += `🛡️ *Serviços desejados:*\n`;
+                services.forEach(service => {
+                    message += `• ${serviceLabels[service]}\n`;
+                });
+
+                if (formData['property-type']) {
+                    message += `\n🏠 *Tipo de imóvel:* ${formData['property-type']}\n`;
+                }
+
+                if (formData.area) {
+                    message += `📐 *Área aproximada:* ${formData.area}m²\n`;
+                }
+
+                if (formData.urgency) {
+                    message += `⏰ *Urgência:* ${formData.urgency}\n`;
+                }
+
+                if (formData.visit) {
+                    message += `🔍 *Visita técnica:* ${formData.visit}\n`;
+                }
+
+                if (formData.description) {
+                    message += `\n📝 *Descrição:*\n${formData.description}\n`;
+                }
+
+                message += `\n✅ Gostaria de receber um orçamento detalhado!`;
+
+                document.getElementById('whatsapp-message').textContent = message;
+            }
+
+            function sendWhatsApp() {
+                updateFormData();
+                const services = formData.services || [];
+                const serviceLabels = {
+                    'janelas': 'Janelas',
+                    'sacadas': 'Sacadas',
+                    'escadas': 'Escadas',
+                    'piscina': 'Piscina',
+                    'quadra': 'Quadra',
+                    'mosquiteiro': 'Tela Mosquiteiro'
+                };
+
+                let message = `🛡️ *SOLICITAÇÃO DE ORÇAMENTO*\n\n`;
+                message += `👤 *Cliente:* ${formData.name}\n`;
+                message += `📱 *WhatsApp:* ${formData.phone}\n`;
+                message += `📍 *Cidade:* ${formData.city}\n\n`;
+
+                if (formData.email) {
+                    message += `✉️ *E-mail:* ${formData.email}\n`;
+                }
+
+                message += `🛡️ *Serviços desejados:*\n`;
+                services.forEach(service => {
+                    message += `• ${serviceLabels[service]}\n`;
+                });
+
+                if (formData['property-type']) {
+                    message += `\n🏠 *Tipo de imóvel:* ${formData['property-type']}\n`;
+                }
+
+                if (formData.area) {
+                    message += `📐 *Área aproximada:* ${formData.area}m²\n`;
+                }
+
+                if (formData.urgency) {
+                    message += `⏰ *Urgência:* ${formData.urgency}\n`;
+                }
+
+                if (formData.visit) {
+                    message += `🔍 *Visita técnica:* ${formData.visit}\n`;
+                }
+
+                if (formData.description) {
+                    message += `\n📝 *Descrição:*\n${formData.description}\n`;
+                }
+
+                message += `\n✅ Gostaria de receber um orçamento detalhado!`;
+
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/5516981541704?text=${encodedMessage}`;
+
+                window.open(whatsappUrl, '_blank');
+            }
+
+            // Inicializar
+            updateStepDisplay();
+        });
+    </script>
+</body>
+
+</html>

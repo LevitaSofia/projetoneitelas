@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada | NEI Telas</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .error-content {
+            max-width: 600px;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .error-message {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .error-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .error-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .btn-error {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .btn-primary-error {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary-error:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-error {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary-error:hover {
+            background: white;
+            color: #667eea;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-code">404</div>
+            <h1 class="error-title">Página não encontrada</h1>
+            <p class="error-message">
+                Ops! A página que você está procurando não existe ou foi movida.
+                Que tal voltar para nossa página inicial ou entrar em contato conosco?
+            </p>
+
+            <div class="error-actions">
+                <a href="/" class="btn-error btn-primary-error">
+                    🏠 Voltar ao início
+                </a>
+                <a href="https://wa.me/5516981541704?text=Ol%C3%A1%21%20Tive%20um%20problema%20no%20site"
+                    class="btn-error btn-secondary-error" target="_blank" rel="noopener">
+                    💬 Falar conosco
+                </a>
+            </div>
+
+            <div style="margin-top: 3rem; opacity: 0.7;">
+                <p>Sugestões:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="/servicos.html" style="color: white; text-decoration: underline;">Serviços</a>
+                    <a href="/portfolio.html" style="color: white; text-decoration: underline;">Portfólio</a>
+                    <a href="/contato.html" style="color: white; text-decoration: underline;">Contato</a>
+                    <a href="/orcamento.html" style="color: white; text-decoration: underline;">Orçamento</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reportar erro 404 para analytics (opcional)
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'page_not_found', {
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        }
+    </script>
+</body>
+
+</html>

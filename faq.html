@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Dúvidas Frequentes sobre Redes de Proteção | NEI Telas</title>
+    <meta name="description"
+        content="Tire suas dúvidas sobre instalação de redes de proteção. Respostas sobre durabilidade, manutenção, garantia, materiais e muito mais. NEI Telas Ribeirão Preto.">
+    <meta name="keywords"
+        content="dúvidas redes proteção, FAQ instalação, perguntas frequentes, garantia redes, manutenção telas">
+    <meta name="author" content="NEI Telas">
+    <meta name="robots" content="index, follow">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema JSON-LD para FAQPage -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quanto tempo dura uma rede de proteção?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Com materiais de qualidade e instalação correta, as redes duram entre 5 a 8 anos. Nossos materiais têm proteção UV e resistem às intempéries."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "A rede atrapalha a vista da janela?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não! Nossas redes são praticamente invisíveis a partir de 2 metros de distância e não comprometem a luminosidade nem a ventilação do ambiente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual a garantia oferecida?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oferecemos 3 anos de garantia para materiais contra defeitos de fabricação e 1 ano para a instalação contra problemas técnicos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pets podem danificar a rede?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nossos materiais são resistentes a garras e mordidas. Para pets de grande porte ou muito ativos, recomendamos fio mais espesso."
+        }
+      }
+    ]
+  }
+  </script>
+
+    <!-- CSS específico para FAQ -->
+    <style>
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--white);
+            border: none;
+            width: 100%;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: var(--light-100);
+        }
+
+        .faq-question.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform var(--transition-fast);
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            background: var(--light-100);
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-category {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            margin: 2rem 0 1rem 0;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav container" role="navigation" aria-label="Navegação principal">
+            <a href="/" class="logo" aria-label="NEI Telas - Página inicial">
+                <img src="img/logo/nei-telas-logo.png" alt="NEI Telas - Redes de Proteção" class="logo-img">
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Abrir menu de navegação">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="/" class="nav-link" role="menuitem">Início</a></li>
+                <li role="none"><a href="/servicos.html" class="nav-link" role="menuitem">Serviços</a></li>
+                <li role="none"><a href="/portfolio.html" class="nav-link" role="menuitem">Portfólio</a></li>
+                <li role="none"><a href="/depoimentos.html" class="nav-link" role="menuitem">Depoimentos</a></li>
+                <li role="none"><a href="/sobre.html" class="nav-link" role="menuitem">Sobre</a></li>
+                <li role="none"><a href="/faq.html" class="nav-link active" role="menuitem">Dúvidas</a></li>
+                <li role="none"><a href="/contato.html" class="nav-link" role="menuitem">Contato</a></li>
+                <li role="none">
+                    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+                        class="btn btn-primary" role="menuitem" target="_blank" rel="noopener noreferrer">Orçamento</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 60vh; padding-top: calc(70px + 3rem);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Dúvidas Frequentes</h1>
+                    <p class="hero-subtitle">
+                        Encontre respostas para as principais perguntas sobre redes de proteção
+                    </p>
+                    <div class="hero-badges">
+                        <span class="badge">❓ 15+ perguntas</span>
+                        <span class="badge">💡 Respostas claras</span>
+                        <span class="badge">🔍 Busca rápida</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Perguntas e Respostas</h2>
+                    <p class="section-subtitle">
+                        Tire suas dúvidas sobre instalação, materiais, garantia e manutenção
+                    </p>
+                </div>
+
+                <div style="max-width: 800px; margin: 0 auto;">
+
+                    <!-- Categoria: Materiais e Qualidade -->
+                    <div class="faq-category">🛡️ Materiais e Qualidade</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Quanto tempo dura uma rede de proteção?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Com materiais de qualidade e instalação correta, as redes duram entre 5 a 8 anos.
+                                Nossos materiais têm proteção UV específica que evita ressecamento e perda de
+                                resistência.
+                                A durabilidade pode variar conforme exposição ao sol, chuva e uso do ambiente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Qual tipo de material vocês utilizam?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Utilizamos fio de nylon multifilamento de alta resistência (3mm para uso residencial e
+                                6mm para áreas esportivas),
+                                com proteção UV anti-ressecamento. Os ganchos são em aço galvanizado e utilizamos cabo
+                                de aço revestido
+                                para fixação. Todos os materiais possuem certificação de qualidade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            A rede resiste a chuva e vento forte?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Sim! Nossos materiais são desenvolvidos para resistir às intempéries. O fio de nylon não
+                                absorve água,
+                                seca rapidamente e não apodrece. A instalação é feita com tensionamento adequado para
+                                suportar ventos fortes.
+                                Já testamos em temporais de verão e a rede mantém total integridade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Categoria: Instalação -->
+                    <div class="faq-category">🔧 Instalação</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            A rede atrapalha a vista da janela?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Não! Nossas redes são praticamente invisíveis a partir de 2 metros de distância.
+                                O fio é fino e a malha é discreta, não comprometendo a luminosidade nem a ventilação do
+                                ambiente.
+                                Muitos clientes ficam surpresos com o quão discreta fica a instalação.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Quanto tempo demora a instalação?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Depende do tamanho e complexidade: janelas simples levam 1-2 horas, sacadas 2-4 horas,
+                                escadas 2-3 horas. Instalações múltiplas podem ser feitas no mesmo dia.
+                                Sempre informamos o tempo estimado no orçamento e respeitamos os prazos acordados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            É possível instalar em qualquer tipo de janela?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Sim! Atendemos janelas de alumínio, madeira, PVC e ferro. Cada tipo de esquadria
+                                tem uma técnica específica de fixação. Nossa equipe é treinada para adaptar a instalação
+                                conforme o material da janela, sempre garantindo fixação segura e acabamento perfeito.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            A instalação faz sujeira ou barulho?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                A instalação é limpa e silenciosa. Utilizamos furadeira apenas para fixações
+                                necessárias,
+                                protegemos móveis e pisos próximos. Ao final, limpamos completamente o local.
+                                O trabalho é organizado e respeitoso com o ambiente residencial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Categoria: Segurança -->
+                    <div class="faq-category">🛡️ Segurança</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            A rede realmente protege crianças pequenas?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Absolutamente! A malha de 5x5cm impede a passagem de crianças e a resistência do fio
+                                suporta peso e impactos. É importante que a instalação cubra toda a abertura e tenha
+                                altura adequada. Seguimos normas de segurança específicas para proteção infantil.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Pets podem danificar a rede?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Nossos materiais são resistentes a garras e mordidas de pets domésticos.
+                                Para pets de grande porte ou muito ativos, recomendamos fio mais espesso (4mm).
+                                Gatos não conseguem romper o material e cachorros também não causam danos
+                                significativos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            A rede suporta o peso de uma criança apoiada?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Sim, suporta muito mais que o peso de uma criança. Nossos testes mostram resistência
+                                superior a 120kg quando bem instalada. No entanto, a rede é uma proteção passiva -
+                                não deve ser usada como apoio ou brinquedo, mas sim como barreira de segurança.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Categoria: Garantia e Manutenção -->
+                    <div class="faq-category">🔧 Garantia e Manutenção</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Qual a garantia oferecida?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Oferecemos 3 anos de garantia para materiais contra defeitos de fabricação e 1 ano
+                                para a instalação contra problemas técnicos. A garantia cobre substituição gratuita
+                                em caso de defeitos não relacionados ao uso normal ou acidentes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Como fazer a manutenção da rede?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                A manutenção é simples: limpeza com água e sabão neutro a cada 6 meses,
+                                verificação visual dos pontos de fixação anualmente. Não use produtos químicos
+                                agressivos.
+                                Oferecemos serviço de manutenção preventiva e orientamos sobre cuidados básicos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            O que não está coberto pela garantia?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Não cobrimos danos causados por: uso inadequado como apoio, cortes propositais,
+                                acidentes com objetos pontiagudos, reformas que afetem os pontos de fixação,
+                                ou desgaste natural além do prazo de garantia. Vandalismos e furtos também não são
+                                cobertos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Categoria: Valores e Pagamento -->
+                    <div class="faq-category">💰 Valores e Pagamento</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Como é calculado o preço?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                O preço é calculado por metro quadrado, considerando: tamanho da área,
+                                tipo de fixação necessária, altura da instalação e complexidade do trabalho.
+                                Fornecemos orçamento detalhado sem compromisso, transparente e sem custos ocultos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Quais formas de pagamento aceitam?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Aceitamos dinheiro, PIX, cartão de débito e crédito (até 6x sem juros).
+                                Para condomínios oferecemos condições especiais de parcelamento.
+                                Emitimos nota fiscal e recibo para todas as transações.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Categoria: Condomínios -->
+                    <div class="faq-category">🏢 Condomínios</div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Precisa de autorização do condomínio?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Para instalações internas (dentro do apartamento), geralmente não precisa.
+                                Para instalações na fachada, pode ser necessário consultar o síndico.
+                                Orientamos sobre as normas e ajudamos com a documentação quando necessário.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Oferecem desconto para múltiplas unidades?
+                            <span class="faq-icon">⌄</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Sim! Temos condições especiais para condomínios. Quanto mais unidades,
+                                maior o desconto aplicado. Também oferecemos facilidades de pagamento
+                                e cronograma flexível para atender às necessidades do condomínio.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato para Dúvidas -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Não encontrou sua dúvida?</h2>
+                    <p class="section-subtitle">
+                        Entre em contato conosco e teremos prazer em esclarecer todas as suas questões
+                    </p>
+                </div>
+
+                <div class="grid grid-3" style="text-align: center;">
+
+                    <div class="card">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                        <h3 style="color: var(--primary-color);">WhatsApp</h3>
+                        <p style="margin-bottom: 1.5rem;">Resposta em até 1 hora durante horário comercial</p>
+                        <a href="https://wa.me/5516981541704?text=Tenho%20uma%20d%C3%BAvida%20sobre%20redes%20de%20prote%C3%A7%C3%A3o"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Tirar dúvida
+                        </a>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📞</div>
+                        <h3 style="color: var(--primary-color);">Telefone</h3>
+                        <p style="margin-bottom: 1.5rem;">Atendimento direto em horário comercial</p>
+                        <a href="tel:+5516981541704" class="btn btn-outline">
+                            (16) 98154-1704
+                        </a>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">✉️</div>
+                        <h3 style="color: var(--primary-color);">E-mail</h3>
+                        <p style="margin-bottom: 1.5rem;">Para dúvidas mais detalhadas ou orçamentos</p>
+                        <a href="mailto:neitelas2021@gmail.com" class="btn btn-outline">
+                            Enviar e-mail
+                        </a>
+                    </div>
+
+                </div>
+
+                <div
+                    style="background: var(--primary-color); color: var(--white); padding: 2rem; border-radius: var(--radius-lg); text-align: center; margin-top: 3rem;">
+                    <h3 style="margin-bottom: 1rem;">💡 Dica do Especialista</h3>
+                    <p style="margin: 0; font-size: 1.1rem; opacity: 0.9;">
+                        A melhor forma de esclarecer dúvidas específicas sobre sua situação é através de uma
+                        <strong>visita técnica gratuita</strong>. Podemos avaliar o local e dar orientações
+                        personalizadas!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section" style="background: var(--primary-color); color: var(--white);">
+            <div class="container text-center">
+                <h2 style="margin-bottom: 1rem;">Ficou alguma dúvida?</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.125rem; opacity: 0.9;">
+                    Nossa equipe está pronta para esclarecer qualquer questão e fazer seu orçamento personalizado
+                </p>
+
+                <div
+                    style="display: flex; flex-direction: column; gap: 1rem; align-items: center; max-width: 400px; margin: 0 auto;">
+                    <a href="https://wa.me/5516981541704?text=Gostaria%20de%20esclarecer%20algumas%20d%C3%BAvidas%20sobre%20redes%20de%20prote%C3%A7%C3%A3o"
+                        class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+                        💬 Conversar com especialista
+                    </a>
+
+                    <a href="/orcamento.html" class="btn btn-outline btn-lg"
+                        style="border-color: white; color: white; width: 100%;">
+                        📋 Solicitar orçamento
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEI Telas</h4>
+                    <p style="opacity: 0.8; margin-bottom: 1rem;">
+                        Redes de proteção certificadas com garantia.
+                        Instalação técnica e atendimento especializado em Ribeirão Preto e região.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>📱 <a href="https://wa.me/5516981541704" target="_blank" rel="noopener">(16) 98154-1704</a>
+                        </li>
+                        <li>📞 <a href="tel:+5516981155382">(16) 8115-5382</a></li>
+                        <li>✉️ <a href="mailto:neitelas2021@gmail.com">neitelas2021@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Horário</h4>
+                    <ul>
+                        <li>Segunda a Sexta: 8h às 18h</li>
+                        <li>Sábado: 9h às 13h</li>
+                        <li>WhatsApp: 24h para mensagens</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/servicos.html">Serviços</a></li>
+                        <li><a href="/portfolio.html">Portfólio</a></li>
+                        <li><a href="/depoimentos.html">Depoimentos</a></li>
+                        <li><a href="/sobre.html">Sobre Nós</a></li>
+                        <li><a href="/contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 NEI Telas. CNPJ: 57.801.786/0001-63 - Lucas Henrique Turaca (ME). Todos os direitos
+                    reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">💬</a>
+
+    <script src="script.js"></script>
+
+    <!-- JavaScript específico para FAQ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function () {
+                    const answer = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+
+                    // Fechar todas as outras
+                    faqQuestions.forEach(q => {
+                        q.classList.remove('active');
+                        q.setAttribute('aria-expanded', 'false');
+                        q.nextElementSibling.classList.remove('active');
+                    });
+
+                    // Se não estava ativa, abrir esta
+                    if (!isActive) {
+                        this.classList.add('active');
+                        this.setAttribute('aria-expanded', 'true');
+                        answer.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

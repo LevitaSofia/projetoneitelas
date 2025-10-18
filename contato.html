@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Contato - Redes de Proteção Ribeirão Preto | NEI Telas</title>
+    <meta name="description"
+        content="Entre em contato com a NEI Telas. WhatsApp, telefone, e-mail e endereço. Atendimento em Ribeirão Preto e região para instalação de redes de proteção.">
+    <meta name="keywords"
+        content="contato redes proteção, telefone Ribeirão Preto, WhatsApp redes, endereço instalação, horário atendimento">
+    <meta name="author" content="NEI Telas">
+    <meta name="robots" content="index, follow">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema JSON-LD -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://neitelas.com.br",
+    "name": "NEI Telas",
+    "description": "Instalação de redes de proteção e telas mosquiteiro em Ribeirão Preto e região",
+    "image": "https://neitelas.com.br/images/logo.png",
+    "telephone": "+55-16-98154-1704",
+    "email": "neitelas2021@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ribeirão Preto",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -21.170000,
+      "longitude": -47.810000
+    },
+    "url": "https://neitelas.com.br",
+    "sameAs": [
+      "https://wa.me/5516981541704",
+      "mailto:neitelas2021@gmail.com"
+    ],
+    "openingHours": [
+      "Mo-Fr 08:00-18:00",
+      "Sa 09:00-13:00"
+    ],
+    "priceRange": "$$",
+    "serviceArea": {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": -21.170000,
+        "longitude": -47.810000
+      },
+      "geoRadius": 50000
+    }
+  }
+  </script>
+
+    <!-- CSS específico para contato -->
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+        }
+
+        .contact-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-details strong {
+            color: var(--secondary-color);
+        }
+
+        .map-container {
+            background: #f8f9fa;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 400px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .business-hours {
+            background: var(--light-100);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-top: 2rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .hour-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: transform var(--transition-fast), background var(--transition-fast);
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        .emergency-contact {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .emergency-contact h3 {
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav container" role="navigation" aria-label="Navegação principal">
+            <a href="/" class="logo" aria-label="NEI Telas - Página inicial">
+                <img src="img/logo/nei-telas-logo.png" alt="NEI Telas - Redes de Proteção" class="logo-img">
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Abrir menu de navegação">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="/" class="nav-link" role="menuitem">Início</a></li>
+                <li role="none"><a href="/servicos.html" class="nav-link" role="menuitem">Serviços</a></li>
+                <li role="none"><a href="/portfolio.html" class="nav-link" role="menuitem">Portfólio</a></li>
+                <li role="none"><a href="/depoimentos.html" class="nav-link" role="menuitem">Depoimentos</a></li>
+                <li role="none"><a href="/sobre.html" class="nav-link" role="menuitem">Sobre</a></li>
+                <li role="none"><a href="/faq.html" class="nav-link" role="menuitem">Dúvidas</a></li>
+                <li role="none"><a href="/contato.html" class="nav-link active" role="menuitem">Contato</a></li>
+                <li role="none">
+                    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+                        class="btn btn-primary" role="menuitem" target="_blank" rel="noopener noreferrer">Orçamento</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 60vh; padding-top: calc(70px + 3rem);">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Entre em Contato</h1>
+                    <p class="hero-subtitle">
+                        Estamos prontos para atender você e esclarecer todas as suas dúvidas
+                    </p>
+                    <div class="hero-badges">
+                        <span class="badge">⚡ Resposta rápida</span>
+                        <span class="badge">📍 Atendemos toda região</span>
+                        <span class="badge">🆓 Visita gratuita</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contatos Principais -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Fale Conosco</h2>
+                    <p class="section-subtitle">
+                        Escolha a forma mais conveniente para entrar em contato
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <!-- WhatsApp -->
+                    <div class="contact-card">
+                        <div class="contact-icon">💬</div>
+                        <h3>WhatsApp</h3>
+                        <div class="contact-details">
+                            <p><strong>(16) 98154-1704</strong></p>
+                            <p>Resposta em até 1 hora</p>
+                            <p>Disponível 24h para mensagens</p>
+                        </div>
+                        <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20gostaria%20de%20informa%C3%A7%C3%B5es"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Conversar agora
+                        </a>
+                    </div>
+
+                    <!-- Telefone -->
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Telefone</h3>
+                        <div class="contact-details">
+                            <p><strong>(16) 98154-1704</strong></p>
+                            <p><strong>(16) 8115-5382</strong></p>
+                            <p>Segunda a Sexta: 8h às 18h</p>
+                            <p>Sábado: 9h às 13h</p>
+                        </div>
+                        <a href="tel:+5516981541704" class="btn btn-outline">
+                            Ligar agora
+                        </a>
+                    </div>
+
+                    <!-- E-mail -->
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3>E-mail</h3>
+                        <div class="contact-details">
+                            <p><strong>neitelas2021@gmail.com</strong></p>
+                            <p>Resposta em até 24 horas</p>
+                            <p>Para orçamentos detalhados</p>
+                        </div>
+                        <a href="mailto:neitelas2021@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Or%C3%A7amento"
+                            class="btn btn-outline">
+                            Enviar e-mail
+                        </a>
+                    </div>
+
+                    <!-- Endereço -->
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Localização</h3>
+                        <div class="contact-details">
+                            <p><strong>Ribeirão Preto/SP</strong></p>
+                            <p>Atendemos toda a região</p>
+                            <p>Raio de 50km</p>
+                        </div>
+                        <a href="https://goo.gl/maps/RibeiraoPreto" class="btn btn-outline" target="_blank"
+                            rel="noopener">
+                            Ver no mapa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Horário de Funcionamento -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="business-hours">
+                    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">
+                        🕒 Horário de Atendimento
+                    </h2>
+
+                    <div class="hours-grid">
+                        <div class="hour-item">
+                            <span><strong>Segunda-feira</strong></span>
+                            <span>08:00 - 18:00</span>
+                        </div>
+                        <div class="hour-item">
+                            <span><strong>Terça-feira</strong></span>
+                            <span>08:00 - 18:00</span>
+                        </div>
+                        <div class="hour-item">
+                            <span><strong>Quarta-feira</strong></span>
+                            <span>08:00 - 18:00</span>
+                        </div>
+                        <div class="hour-item">
+                            <span><strong>Quinta-feira</strong></span>
+                            <span>08:00 - 18:00</span>
+                        </div>
+                        <div class="hour-item">
+                            <span><strong>Sexta-feira</strong></span>
+                            <span>08:00 - 18:00</span>
+                        </div>
+                        <div class="hour-item">
+                            <span><strong>Sábado</strong></span>
+                            <span>09:00 - 13:00</span>
+                        </div>
+                        <div class="hour-item" style="border-left-color: #ef4444;">
+                            <span><strong>Domingo</strong></span>
+                            <span style="color: #ef4444;">Fechado</span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: var(--primary-color); color: var(--white); padding: 1.5rem; border-radius: var(--radius-md); margin-top: 2rem; text-align: center;">
+                        <p style="margin: 0; font-weight: 600;">
+                            💬 WhatsApp disponível 24h para mensagens - Respondemos assim que possível!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Área de Atendimento -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Área de Atendimento</h2>
+                    <p class="section-subtitle">
+                        Atendemos Ribeirão Preto e toda a região
+                    </p>
+                </div>
+
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🗺️</div>
+                            <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Ribeirão Preto e Região</h3>
+                            <p style="margin-bottom: 1rem;">
+                                Nossa base fica em Ribeirão Preto e atendemos um raio de 50km, incluindo:
+                            </p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                                <div>• Sertãozinho</div>
+                                <div>• Jardinópolis</div>
+                                <div>• Cravinhos</div>
+                                <div>• Brodowski</div>
+                                <div>• Serrana</div>
+                                <div>• Dumont</div>
+                                <div>• Pontal</div>
+                                <div>• Pitangueiras</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                            <strong>Não sabe se atendemos sua região?</strong>
+                        </p>
+                        <a href="https://wa.me/5516981541704?text=Ol%C3%A1%21%20Voc%C3%AAs%20atendem%20na%20minha%20cidade%3F"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Consultar atendimento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atendimento de Emergência -->
+        <section class="section" style="background: var(--light-100);">
+            <div class="container">
+                <div class="emergency-contact">
+                    <h3>🚨 Atendimento de Urgência</h3>
+                    <p style="margin-bottom: 1.5rem; opacity: 0.9;">
+                        Para situações de emergência (rede rompida, problemas de segurança),
+                        entre em contato via WhatsApp a qualquer hora. Priorizamos casos urgentes!
+                    </p>
+                    <a href="https://wa.me/5516981541704?text=EMERG%C3%8ANCIA%20-%20Rede%20de%20prote%C3%A7%C3%A3o%20rompida%2C%20preciso%20de%20atendimento%20urgente"
+                        class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer">
+                        🚨 WhatsApp Emergência
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perguntas Rápidas -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Contato Rápido</h2>
+                    <p class="section-subtitle">
+                        Links diretos para as principais solicitações
+                    </p>
+                </div>
+
+                <div class="grid grid-3">
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+                        <h3 style="color: var(--primary-color);">Solicitar Orçamento</h3>
+                        <p style="margin-bottom: 1.5rem;">
+                            Receba um orçamento detalhado e personalizado para seu projeto
+                        </p>
+                        <a href="https://wa.me/5516981541704?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20rede%20de%20prote%C3%A7%C3%A3o"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Pedir orçamento
+                        </a>
+                    </div>
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <h3 style="color: var(--primary-color);">Visita Técnica</h3>
+                        <p style="margin-bottom: 1.5rem;">
+                            Agende uma visita gratuita para avaliação no local
+                        </p>
+                        <a href="https://wa.me/5516981541704?text=Gostaria%20de%20agendar%20uma%20visita%20t%C3%A9cnica%20gratuita"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Agendar visita
+                        </a>
+                    </div>
+
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">❓</div>
+                        <h3 style="color: var(--primary-color);">Tirar Dúvidas</h3>
+                        <p style="margin-bottom: 1.5rem;">
+                            Esclareça questões sobre materiais, instalação ou garantia
+                        </p>
+                        <a href="https://wa.me/5516981541704?text=Tenho%20algumas%20d%C3%BAvidas%20sobre%20redes%20de%20prote%C3%A7%C3%A3o"
+                            class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Fazer pergunta
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="section" style="background: var(--primary-color); color: var(--white);">
+            <div class="container text-center">
+                <h2 style="margin-bottom: 1rem;">Fale Conosco Agora!</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.125rem; opacity: 0.9;">
+                    Nossa equipe está pronta para atender você da melhor forma possível
+                </p>
+
+                <div class="social-links">
+                    <a href="https://wa.me/5516981541704" class="social-link" target="_blank" rel="noopener noreferrer"
+                        aria-label="WhatsApp">
+                        💬
+                    </a>
+                    <a href="tel:+5516981541704" class="social-link" aria-label="Telefone">
+                        📞
+                    </a>
+                    <a href="mailto:neitelas2021@gmail.com" class="social-link" aria-label="E-mail">
+                        ✉️
+                    </a>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es"
+                        class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer">
+                        💬 Iniciar conversa no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEI Telas</h4>
+                    <p style="opacity: 0.8; margin-bottom: 1rem;">
+                        Redes de proteção certificadas com garantia.
+                        Instalação técnica e atendimento especializado em Ribeirão Preto e região.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>📱 <a href="https://wa.me/5516981541704" target="_blank" rel="noopener">(16) 98154-1704</a>
+                        </li>
+                        <li>📞 <a href="tel:+5516981155382">(16) 8115-5382</a></li>
+                        <li>✉️ <a href="mailto:neitelas2021@gmail.com">neitelas2021@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Horário</h4>
+                    <ul>
+                        <li>Segunda a Sexta: 8h às 18h</li>
+                        <li>Sábado: 9h às 13h</li>
+                        <li>WhatsApp: 24h para mensagens</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/servicos.html">Serviços</a></li>
+                        <li><a href="/portfolio.html">Portfólio</a></li>
+                        <li><a href="/depoimentos.html">Depoimentos</a></li>
+                        <li><a href="/sobre.html">Sobre Nós</a></li>
+                        <li><a href="/faq.html">Dúvidas</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 NEI Telas. CNPJ: 57.801.786/0001-63 - Lucas Henrique Turaca (ME). Todos os direitos
+                    reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5516981541704?text=Ol%C3%A1%20NEI%20Telas%2C%20quero%20um%20or%C3%A7amento!"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">💬</a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
